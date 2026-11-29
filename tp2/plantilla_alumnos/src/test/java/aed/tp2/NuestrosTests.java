@@ -24,7 +24,27 @@ public class NuestrosTests{
         assertEquals("NO existe el Referidor", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(102, 103)).getMessage());
     }
 
-   
+   @Test
+    void acumularMillasUsuarioInexistente() {
+        AirMiles am1 = new AirMiles();
+        assertEquals("Usuario no existe", assertThrows(IllegalArgumentException.class,() -> am1.acumularMillas(99, 100, "NoPromo")).getMessage());
+    }
+
+    @Test
+    void acumularMillasDistanciaNegativa() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        assertEquals("La distancia no puede ser negativa", assertThrows(IllegalArgumentException.class,() -> am1.acumularMillas(1, -1, "NoPromo")).getMessage());
+    }
+
+    @Test
+    void acumularMillasPromoNull() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        assertEquals("La promocion debe existir",assertThrows(IllegalArgumentException.class,() -> am1.acumularMillas(1, 100, null)).getMessage());
+    }
+
+    
     @Test 
     void transferirMillas(){
         AirMiles am1 = new AirMiles();
@@ -41,6 +61,35 @@ public class NuestrosTests{
         assertEquals(999999990 , am1.consultarSaldo(101));
     }
     @Test
+    void transferirMillasOrigenInexistente() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(2);
+        assertEquals("Usuario origen inexistente", assertThrows(IllegalArgumentException.class, () -> am1.transferirMillas(99, 2, 10)).getMessage());
+    }
+
+    @Test
+    void transferirMillasDestinoInexistente() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        assertEquals("Usuario destino inexistente", assertThrows(IllegalArgumentException.class,() -> am1.transferirMillas(1, 99, 10)).getMessage());
+    }
+
+    @Test
+    void transferirMillasCantidadNegativa() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        am1.registrarUsuario(2);
+        assertEquals("La cantidad a transferir no puede ser negativa", assertThrows(IllegalArgumentException.class, () -> am1.transferirMillas(1, 2, -10)).getMessage());
+    }
+
+    @Test
+    void transferirMillasOrigenIgualDestino() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        assertEquals("Origen y destino no pueden ser el mismo usuario",assertThrows(IllegalArgumentException.class, () -> am1.transferirMillas(1, 1, 10)).getMessage());
+    }
+    
+    @Test
     void canjearMillas(){
         AirMiles am1 = new AirMiles();
         am1.registrarUsuario(100);
@@ -56,6 +105,38 @@ public class NuestrosTests{
         assertEquals("Platino", am1.consultarCategoria(100));
         assertEquals(100000500, am1.buscarUsuarioPorID(100).obtenerMillasTotales());
     }
+
+    @Test
+    void canjearMillasUsuarioInexistente() {
+        AirMiles am1 = new AirMiles();
+        assertEquals("Usuario no existe",assertThrows(IllegalArgumentException.class,() -> am1.canjearMillas(99, 10)).getMessage());
+    }        
+    @Test
+    void canjearMillasCantidadNegativa() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(1);
+        assertEquals("La cantidad a canjear no puede ser negativa",assertThrows(IllegalArgumentException.class,() -> am1.canjearMillas(1, -10)).getMessage());
+    }
+
+    @Test
+    void consultarSaldoUsuarioInexistente() {
+        AirMiles am1 = new AirMiles();
+        assertEquals("Usuario inexistente", assertThrows(IllegalArgumentException.class,() -> am1.consultarSaldo(99)).getMessage());
+    }
+
+    @Test
+    void consultarCategoriaUsuarioInexistente() {
+        AirMiles am1 = new AirMiles();
+        assertEquals("Usuario inexistente",assertThrows(IllegalArgumentException.class,() -> am1.consultarCategoria(99)).getMessage());
+    }
+
+    @Test
+    void rankingMillasNegativo() {
+        AirMiles am1 = new AirMiles();
+        assertEquals("El valor no puede ser negativo", assertThrows(IllegalArgumentException.class, () -> am1.rankingMillas(-1)).getMessage());
+    }
+
+    
     @Test
     void promoSinTopePrefijoDePromoConTope(){
         am.registrarUsuario(200);
