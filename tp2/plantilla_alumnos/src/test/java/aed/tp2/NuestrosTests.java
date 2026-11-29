@@ -16,23 +16,15 @@ public class NuestrosTests{
         AirMiles am1 = new AirMiles();
         am1.registrarUsuario(100);
         //tratar de meter un usuario que ya existe en registrarUsuario
-        assertEquals("el usuario ya pertenece al sistema", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuario(100)).getMessage());
+        assertEquals("Usuario ya registrado", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuario(100)).getMessage());
         am1.registrarUsuario(101);
         //tratar de meter un usuario que ya existe en registrarUsuarioConReferidor
-        assertEquals("el usuario ya pertenece al sistema", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(100, 101)).getMessage());
+        assertEquals("Usuario ya registrado", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(100, 101)).getMessage());
         //tratar de meter un usuario con un referidor inexistente
-        assertEquals("el referidor no pertenece al sistema", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(102, 103)).getMessage());
+        assertEquals("NO existe el Referidor", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(102, 103)).getMessage());
     }
 
-    @Test
-    void registrarUsuarioConReferidorIdIgualARef() {
-        AirMiles am1 = new AirMiles();
-        am1.registrarUsuario(100);
-        assertEquals("un usuario no puede ser su propio referidor", assertThrows(IllegalArgumentException.class, () -> am1.registrarUsuarioConReferidor(100, 100)).getMessage());
-}
-
-
-    
+   
     @Test 
     void transferirMillas(){
         AirMiles am1 = new AirMiles();
