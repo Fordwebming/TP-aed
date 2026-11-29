@@ -23,7 +23,14 @@ public class NuestrosTests{
         //tratar de meter un usuario con un referidor inexistente
         assertEquals("el referidor no pertenece al sistema", assertThrows(IllegalArgumentException.class , () -> am1.registrarUsuarioConReferidor(102, 103)).getMessage());
     }
+
+    @Test
+    void registrarUsuarioConReferidorIdIgualARef() {
+        AirMiles am1 = new AirMiles();
+        am1.registrarUsuario(100);
+        assertEquals("un usuario no puede ser su propio referidor", assertThrows(IllegalArgumentException.class, () -> am1.registrarUsuarioConReferidor(100, 100)).getMessage());
 }
+
 
     
     @Test 
@@ -246,4 +253,5 @@ public class NuestrosTests{
         // Totales: usuario 1 = 1100, usuario 2 = 800, usuario 3 = 500.
         assertEquals(1, am.elMasAcumulador());
     }
+    
 }
