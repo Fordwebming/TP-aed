@@ -46,7 +46,7 @@ public class AirMiles implements SistemaAirMiles {
         }
         Usuario referidor = buscarUsuarioPorID(ref);
         if (referidor == null) {
-            throw new IllegalArgumentException("NO existe el Referidor ");
+            throw new IllegalArgumentException("NO existe el Referidor");
         }
         Usuario u = new Usuario(id);
         u.aumentarDisponibles(500);
