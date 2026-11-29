@@ -208,9 +208,13 @@ public class AirMiles implements SistemaAirMiles {
     private void validarNombrePromo(String nombre) {
     if (nombre == null || nombre.isEmpty()) {
         throw new IllegalArgumentException("El nombre de la promoción no puede no existir ni estar vacío");
-    }}
-        // creo q aca deberia poenrse algo en el caso de q se le metan letras de otro alfabeto/idioma, creo es es tipo
-        //!nombre.matches masomenos, pero no se como funciona
+    }
+        // creo que se escribe asi
+    if (!nombre.matches("[A-Za-z]+")) {//Esto me sirve para que se introduzcan letras de nuestro alfabeto, ej si le metes ç tira error 
+        throw new IllegalArgumentException("El nombre de la promoción solo puede tener letras A-Z/a-z");
+    }
+    }
+
 
     public void iniciarPromocion(String nombre, double factor) {
         validarNombrePromo(nombre);
@@ -219,6 +223,9 @@ public class AirMiles implements SistemaAirMiles {
         }
         if (factor < 0) {
             throw new IllegalArgumentException("El factor no puede ser negativo");
+        }
+        if (promociones.pertenece(nombre)) {
+            throw new IllegalArgumentException("Ya existe una promoción activa con ese nombre");
         }
         Promo nuevaPromo = new Promo(factor);
         promociones.insertar(nombre, nuevaPromo);
@@ -240,6 +247,9 @@ public class AirMiles implements SistemaAirMiles {
     }
 
     public void finalizarPromocion(String nombre) {
+    if (nombre == null) {
+        throw new IllegalArgumentException("El nombre de la promoción debe existir");
+    }
     if ("NoPromo".equals(nombre)) {
         throw new IllegalArgumentException("No se puede finalizar la promoción predeterminada 'NoPromo'");}
     
